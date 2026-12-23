@@ -1,0 +1,56 @@
+@startuml
+skinparam shadowing false
+skinparam ArrowColor #181818
+skinparam dpi 140
+skinparam class {
+  BackgroundColor #F1F1F1
+  BorderColor #181818
+}
+class LoanService {
+  -store : LoanStore
+  -fineCalculator : FineCalculator
+  -notifier : LoanNotifier
+  +issueBook(book : Book, member : Member) : void
+  +returnBook(book : Book, daysLate : int) : void
+  +getStore() : LoanStore
+}
+class LoanStore {
+  -database : MySQLDatabase
+  -loans : List<Loan>
+  +add(loan : Loan) : void
+  +findByBook(book : Book) : Loan
+  +remove(loan : Loan, fine : double) : void
+  +getAll() : List<Loan>
+}
+class FineCalculator {
+  +calculateFine(member : Member, daysLate : int) : double
+}
+class LoanNotifier {
+  -emailSender : EmailSender
+  +notifyBorrowed(loan : Loan) : void
+  +notifyReturned(loan : Loan, fine : double) : void
+  -send(member : Member, message : String) : void
+}
+class LoanReport {
+  +print(store : LoanStore) : void
+}
+class MySQLDatabase {
+  +save(record : String) : void
+}
+class EmailSender {
+  +sendEmail(n : Notification) : void
+}
+class Loan
+class Notification
+
+LoanService *-- LoanStore : creates
+LoanService *-- FineCalculator : creates
+LoanService *-- LoanNotifier : creates
+LoanStore *-- MySQLDatabase : creates
+LoanNotifier *-- EmailSender : creates
+LoanStore o-- "0..*" Loan
+LoanReport ..> LoanStore : uses
+LoanService ..> Loan : creates
+LoanNotifier ..> Notification : creates
+EmailSender ..> Notification : uses
+@enduml
