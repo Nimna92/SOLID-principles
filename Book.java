@@ -1,41 +1,21 @@
-/**
- * Book entity (initial design).
- * Plain data holder plus availability toggling.
- */
+public class Book {
+    protected String id;
+    protected String title;
+    protected boolean available = true;
 
-public class Book{
-
-    private int bookId;
-    private String title;
-    private String author;
-    private String isbn;
-    private boolean isAvailable;
-
-    public Book(int bookID, String title, String author, String isbn){
-        this.bookId = bookId;
+    public Book(String id, String title) {
+        this.id = id;
         this.title = title;
-        this.author = author;
-        this.isbn = isbn;
-        this.isAvailable = true;
     }
 
-    public int getBookID() {return bookId; }
-    public String getTitle() {return title; }
-    public String getAuthor() {return author; }
-    public String getIsbn() {return isbn; }
-    public boolean isAvailable() { return isAvailable; }
+    public String getTitle() { return title; }
+    public boolean isAvailable() { return available; }
 
-    public void markAsBorrowed() { 
-        this.isAvailable = false; 
-    
+    public void borrow() {
+        available = false;
     }
 
-    public void markAsReturned() {
-        this.isAvailable = true; 
-    }
-
-    @Override
-    public String toString(){
-        return "Book[" + bookId + ", " + title + " by " + author + ", available=" + isAvailable + "]";
+    public void giveBack() {
+        available = true;
     }
 }

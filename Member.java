@@ -1,37 +1,38 @@
-public class Member{
-
-    private int memberId;
+public class Member implements LibraryUser {
+    private String id;
     private String name;
     private String email;
-    private String phone;
-    private String memberType;
+    private String type; // "STUDENT" or "STAFF"
 
-    public Member(int memberId, String name, String email, String phone, String memberType ){
-        this.memberId = memberId;
+    public Member(String id, String name, String email, String type) {
+        this.id = id;
         this.name = name;
         this.email = email;
-        this.phone = phone;
-        this.memberType = memberType; 
+        this.type = type;
     }
 
-    public int getMemberId(){return memberId; }
-    public String getName() {return  name; }
-    public String getEmail() {return email; }
-    public String getPhone() {return phone; }
-    public String getMemberType() {return memberType; }
+    public String getName() { return name; }
+    public String getEmail() { return email; }
+    public String getType() { return type; }
 
-    /** Marks the book as borrowed by this member. */
-    public void borrowbook (Book book){
-        book.markAsBorrowed();
+    @Override
+    public void searchBook(String title) {
+        System.out.println(name + " is searching for " + title);
     }
 
-    @Override 
-    public String toString(){
-        return "Member[" + memberId + ", " + name + ", " + memberType + "]";
+    @Override
+    public void payFine(double amount) {
+        System.out.println(name + " paid a fine of Rs. " + amount);
     }
 
-    public void borrowBook(Book book) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'borrowBook'");
+    // ISP VIOLATION: a member is forced to have librarian methods
+    @Override
+    public void addBook(Book book) {
+        throw new UnsupportedOperationException("Members cannot add books");
+    }
+
+    @Override
+    public void removeBook(Book book) {
+        throw new UnsupportedOperationException("Members cannot remove books");
     }
 }

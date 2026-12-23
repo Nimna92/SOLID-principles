@@ -1,0 +1,88 @@
+@startuml
+skinparam shadowing false
+skinparam ArrowColor #181818
+skinparam dpi 140
+skinparam class {
+  BackgroundColor #F1F1F1
+  BorderColor #181818
+}
+interface LibraryUser <<interface>> {
+  +searchBook(title : String) : void
+  +payFine(amount : double) : void
+  +addBook(book : Book) : void
+  +removeBook(book : Book) : void
+}
+class Book {
+  #id : String
+  #title : String
+  #available : boolean
+  +getTitle() : String
+  +isAvailable() : boolean
+  +borrow() : void
+  +giveBack() : void
+}
+class ReferenceBook {
+  +borrow() : void
+}
+class Member {
+  -id : String
+  -name : String
+  -email : String
+  -type : String
+  +getName() : String
+  +getEmail() : String
+  +getType() : String
+  +searchBook(title : String) : void
+  +payFine(amount : double) : void
+  +addBook(book : Book) : void
+  +removeBook(book : Book) : void
+}
+class Librarian {
+  -name : String
+  +searchBook(title : String) : void
+  +payFine(amount : double) : void
+  +addBook(book : Book) : void
+  +removeBook(book : Book) : void
+}
+class Loan {
+  -book : Book
+  -member : Member
+  +getBook() : Book
+  +getMember() : Member
+}
+class Notification {
+  -recipient : String
+  -message : String
+  +getRecipient() : String
+  +getMessage() : String
+}
+class LibraryManager {
+  -database : MySQLDatabase
+  -emailSender : EmailSender
+  -loans : List<Loan>
+  +issueBook(book : Book, member : Member) : void
+  +returnBook(book : Book, daysLate : int) : void
+  +calculateFine(member : Member, daysLate : int) : double
+  +printReport() : void
+}
+class MySQLDatabase {
+  +save(record : String) : void
+}
+class EmailSender {
+  +sendEmail(n : Notification) : void
+}
+
+Book <|-- ReferenceBook
+LibraryUser <|.. Member
+LibraryUser <|.. Librarian
+Loan --> Book
+Loan --> Member
+LibraryManager o-- "0..*" Loan
+LibraryManager *-- MySQLDatabase : creates
+LibraryManager *-- EmailSender : creates
+LibraryManager ..> Notification : creates
+EmailSender ..> Notification : uses
+LibraryManager ..> Book : uses
+LibraryManager ..> Member : uses
+LibraryUser ..> Book : uses
+@enduml
