@@ -60,11 +60,12 @@ The Java program was compiled and executed successfully.
 
 Command:
 
-    javac *.java
-    java Main
+    javac -d out *.java
+    java -cp out Main
 
 The ISP demonstration successfully tested book searching,
-fine payment, and librarian book management.
+fine payment (through a FinePayer reference), and librarian book
+management.
 
 ## 7. Conclusion
 
