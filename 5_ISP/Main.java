@@ -1,4 +1,9 @@
 public class Main {
+    // ISP: this method depends only on the ability to pay a fine
+    static void collectFine(FinePayer payer, double amount) {
+        payer.payFine(amount);
+    }
+
     public static void main(String[] args) {
         Librarian librarian = new Librarian("Kamala");
         Member student = new Member("M1", "Nimal", "nimal@uwu.ac.lk", "STUDENT");
@@ -38,7 +43,7 @@ public class Main {
         System.out.println("\n--- ISP: Interface Segregation Principle ---");
 
         student.searchBook("Clean Code");
-        student.payFine(100);
+        collectFine(student, 30);
 
         librarian.searchBook("Design Patterns");
         librarian.addBook(java);
