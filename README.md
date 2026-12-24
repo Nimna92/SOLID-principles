@@ -1,12 +1,16 @@
 # Library Management System (ICT 431-2)
 
-- `1_Initial_System` - code and class diagram before SOLID
-- `2_SRP` - after the Single Responsibility Principle
+| Folder | Stage |
+|---|---|
+| 1_Initial_System | Before SOLID |
+| 2_SRP | Single Responsibility |
+| 3_OCP | Open/Closed |
+| 4_LSP | Liskov Substitution |
+| 5_ISP | Interface Segregation |
+| 6_DIP | Dependency Inversion |
+| Final_Code | Final program, final class diagram and test output |
 
-## Run
-Open a terminal inside either folder (JDK needed):
+To run any folder, open a terminal inside it (JDK 11 or later):
 
     javac -d out *.java
     java -cp out Main
-
-Both versions print the same output.
