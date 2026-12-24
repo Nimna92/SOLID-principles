@@ -7,34 +7,23 @@ public class LoanService {
         this.fineCalculator = fineCalculator;
     }
 
-    public void issueBook(Borrowable book, Member member) {
-        if (book == null) {
-            System.out.println("Invalid book: null");
-            return;
-        }
+    public void issueBook(LoanableBook book, Member member) {
         if (!book.isAvailable()) {
-            System.out.println(((Book) book).getTitle() + " is not available");
+            System.out.println(book.getTitle() + " is not available");
             return;
         }
-
         book.borrow();
-        Loan loan = new Loan((Book) book, member);
+        Loan loan = new Loan(book, member);
         store.add(loan);
         notifier.notifyBorrowed(loan);
     }
 
-    public void returnBook(Borrowable book, int daysLate) {
-        if (book == null) {
-            System.out.println("Invalid book: null");
-            return;
-        }
-
-        Loan loan = store.findByBook((Book) book);
+    public void returnBook(LoanableBook book, int daysLate) {
+        Loan loan = store.findByBook(book);
         if (loan == null) {
-            System.out.println("No loan found for " + ((Book) book).getTitle());
+            System.out.println("No loan found for " + book.getTitle());
             return;
         }
-
         book.giveBack();
         double fine = fineCalculator.calculateFine(loan.getMember(), daysLate);
         store.remove(loan, fine);
