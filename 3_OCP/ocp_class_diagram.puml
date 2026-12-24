@@ -12,6 +12,7 @@ class LoanService {
   -notifier : LoanNotifier
   +issueBook(book : Book, member : Member) : void
   +returnBook(book : Book, daysLate : int) : void
+  +LoanService(fineCalculator : FineCalculator)
   +getStore() : LoanStore
 }
 class LoanStore {
@@ -22,7 +23,16 @@ class LoanStore {
   +remove(loan : Loan, fine : double) : void
   +getAll() : List<Loan>
 }
+interface FineRule {
+  +getMemberType() : String
+  +calculateFine(daysLate : int) : double
+}
+class StudentFineRule
+class StaffFineRule
+class ExternalFineRule
 class FineCalculator {
+  -fineRules : Map<String, FineRule>
+  +registerRule(rule : FineRule) : void
   +calculateFine(member : Member, daysLate : int) : double
 }
 class LoanNotifier {
@@ -44,7 +54,11 @@ class Loan
 class Notification
 
 LoanService *-- LoanStore : creates
-LoanService *-- FineCalculator : creates
+LoanService --> FineCalculator : receives
+FineCalculator o-- "0..*" FineRule
+FineRule <|.. StudentFineRule
+FineRule <|.. StaffFineRule
+FineRule <|.. ExternalFineRule
 LoanService *-- LoanNotifier : creates
 LoanStore *-- MySQLDatabase : creates
 LoanNotifier *-- EmailSender : creates

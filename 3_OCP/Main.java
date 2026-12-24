@@ -14,14 +14,20 @@ public class Main {
 
         FineCalculator fineCalculator = new FineCalculator();
 
-           fineCalculator.registerRule(new StudentFineRule());
-           fineCalculator.registerRule(new StaffFineRule());
+        fineCalculator.registerRule(new StudentFineRule());
+        fineCalculator.registerRule(new StaffFineRule());
 
         LoanService loanService = new LoanService(fineCalculator);
         loanService.issueBook(java, student);
         loanService.issueBook(patterns, staff);
         loanService.returnBook(java, 3);
         new LoanReport().print(loanService.getStore());
+
+        System.out.println("\n--- OCP: new member type ---");
+        fineCalculator.registerRule(new ExternalFineRule());
+        Member external = new Member("M3", "Amal", "amal@gmail.com", "EXTERNAL");
+        System.out.println("External fine for 3 days: Rs. "
+                + fineCalculator.calculateFine(external, 3));
 
         System.out.println("\n--- Problem 1: LSP ---");
         try {
