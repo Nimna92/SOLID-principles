@@ -29,9 +29,11 @@ public class Main {
         System.out.println("External fine for 3 days: Rs. "
                 + fineCalculator.calculateFine(external, 3));
 
-        System.out.println("\n--- LSP: verified ---");
-        System.out.println("Reference book '" + atlas.getTitle()
-                + "' is in catalog and cannot be passed to LoanService (compile-time safe).");
+        System.out.println("\n--- LSP: every subtype works as a Book ---");
+        for (Book book : new Book[] { java, atlas }) {
+            System.out.println("Catalog: " + book.getTitle());
+        }
+        // loanService.issueBook(atlas, student);  // does not compile
 
         System.out.println("\n--- Problem 2: ISP ---");
         try {
