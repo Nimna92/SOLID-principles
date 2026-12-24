@@ -1,0 +1,144 @@
+@startuml
+skinparam shadowing false
+skinparam ArrowColor #181818
+skinparam dpi 140
+skinparam class {
+  BackgroundColor #F1F1F1
+  BorderColor #181818
+}
+class LoanService {
+  -store : LoanRepository
+  -fineCalculator : FineAssessment
+  -notifier : LoanNotifications
+  +issueBook(book : LoanableBook, member : Member) : void
+  +returnBook(book : LoanableBook, daysLate : int) : void
+  +LoanService(store : LoanRepository, fineCalculator : FineAssessment, notifier : LoanNotifications)
+}
+class LoanStore {
+  -records : RecordWriter
+  -loans : List<Loan>
+  +add(loan : Loan) : void
+  +findByBook(book : Book) : Loan
+  +remove(loan : Loan, fine : double) : void
+  +LoanStore(records : RecordWriter)
+  +getAll() : List<Loan>
+}
+interface FineRule {
+  +getMemberType() : String
+  +calculateFine(daysLate : int) : double
+}
+class StudentFineRule
+class StaffFineRule
+class ExternalFineRule
+class FineCalculator {
+  -fineRules : Map<String, FineRule>
+  +registerRule(rule : FineRule) : void
+  +calculateFine(member : Member, daysLate : int) : double
+}
+class LoanNotifier {
+  -sender : NotificationSender
+  +LoanNotifier(sender : NotificationSender)
+  +notifyBorrowed(loan : Loan) : void
+  +notifyReturned(loan : Loan, fine : double) : void
+  -send(member : Member, message : String) : void
+}
+class LoanReport {
+  +print(loans : List<Loan>) : void
+}
+class MySQLDatabase {
+  +save(record : String) : void
+}
+class EmailSender {
+  +send(n : Notification) : void
+}
+class Loan
+class Notification
+
+FineCalculator o-- "0..*" FineRule
+FineRule <|.. StudentFineRule
+FineRule <|.. StaffFineRule
+FineRule <|.. ExternalFineRule
+LoanStore o-- "0..*" Loan
+LoanService ..> Loan : creates
+LoanNotifier ..> Notification : creates
+EmailSender ..> Notification : uses
+abstract class Book {
+  #id : String
+  #title : String
+  +getId() : String
+  +getTitle() : String
+}
+class LoanableBook {
+  -available : boolean
+  +isAvailable() : boolean
+  +borrow() : void
+  +giveBack() : void
+}
+class ReferenceBook
+Book <|-- LoanableBook
+Book <|-- ReferenceBook
+Loan --> Book
+LoanService ..> LoanableBook : uses
+interface BookSearcher {
+  +searchBook(title : String) : void
+}
+interface FinePayer {
+  +payFine(amount : double) : void
+}
+interface BookManager {
+  +addBook(book : Book) : void
+  +removeBook(book : Book) : void
+}
+class Member {
+  -id : String
+  -name : String
+  -email : String
+  -type : String
+  +getName() : String
+  +getEmail() : String
+  +getType() : String
+  +searchBook(title : String) : void
+  +payFine(amount : double) : void
+}
+class Librarian {
+  -name : String
+  +searchBook(title : String) : void
+  +addBook(book : Book) : void
+  +removeBook(book : Book) : void
+}
+BookSearcher <|.. Member
+FinePayer <|.. Member
+BookSearcher <|.. Librarian
+BookManager <|.. Librarian
+BookManager ..> Book : uses
+Loan --> Member
+interface LoanRepository {
+  +add(loan : Loan) : void
+  +findByBook(book : Book) : Loan
+  +remove(loan : Loan, fine : double) : void
+}
+interface FineAssessment {
+  +calculateFine(member : Member, daysLate : int) : double
+}
+interface LoanNotifications {
+  +notifyBorrowed(loan : Loan) : void
+  +notifyReturned(loan : Loan, fine : double) : void
+}
+interface RecordWriter {
+  +save(record : String) : void
+}
+interface NotificationSender {
+  +send(notification : Notification) : void
+}
+LoanService --> LoanRepository
+LoanService --> FineAssessment
+LoanService --> LoanNotifications
+LoanRepository <|.. LoanStore
+FineAssessment <|.. FineCalculator
+LoanNotifications <|.. LoanNotifier
+LoanStore --> RecordWriter
+LoanNotifier --> NotificationSender
+RecordWriter <|.. MySQLDatabase
+NotificationSender <|.. EmailSender
+LoanReport ..> Loan : uses
+@enduml
