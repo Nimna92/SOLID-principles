@@ -1,0 +1,47 @@
+
+@startuml
+title Library Management System - ISP Refactoring
+
+interface BookSearcher {
+    +searchBook(title: String): void
+}
+
+interface FinePayer {
+    +payFine(amount: double): void
+}
+
+interface BookManager {
+    +addBook(book: Book): void
+    +removeBook(book: Book): void
+}
+
+class Member {
+    -id: String
+    -name: String
+    -email: String
+    -type: String
+    +searchBook(title: String): void
+    +payFine(amount: double): void
+}
+
+class Librarian {
+    -name: String
+    +searchBook(title: String): void
+    +addBook(book: Book): void
+    +removeBook(book: Book): void
+}
+
+class Book {
+    -id: String
+    -title: String
+}
+
+Member ..|> BookSearcher
+Member ..|> FinePayer
+
+Librarian ..|> BookSearcher
+Librarian ..|> BookManager
+
+Librarian --> Book : manages
+
+@enduml
