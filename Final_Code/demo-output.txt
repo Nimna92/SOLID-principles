@@ -1,0 +1,26 @@
+Kamala added book: Clean Code
+Kamala added book: Design Patterns
+Kamala added book: World Atlas
+[MySQL] Saved: Loan of Clean Code to Nimal
+[Email] To nimal@uwu.ac.lk: You borrowed Clean Code
+[MySQL] Saved: Loan of Design Patterns to Sunil
+[Email] To sunil@uwu.ac.lk: You borrowed Design Patterns
+[MySQL] Saved: Return of Clean Code, fine Rs. 30.0
+[Email] To nimal@uwu.ac.lk: You returned Clean Code. Fine: Rs. 30.0
+----- Active Loans: 1 -----
+Design Patterns -> Sunil
+
+--- OCP: new member type ---
+External fine for 3 days: Rs. 60.0
+
+--- LSP: every subtype works as a Book ---
+Catalog: Clean Code
+Catalog: World Atlas
+
+--- ISP: Interface Segregation Principle ---
+Nimal is searching for Clean Code
+Nimal paid a fine of Rs. 30.0
+Kamala is searching for Design Patterns
+Kamala added book: Clean Code
+Kamala removed book: Clean Code
+ISP demonstration completed successfully.

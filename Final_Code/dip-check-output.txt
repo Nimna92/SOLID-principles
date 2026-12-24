@@ -1,0 +1,1 @@
+PASS: in-memory adapters captured both records and notifications; staff fine Rs. 15.0.
