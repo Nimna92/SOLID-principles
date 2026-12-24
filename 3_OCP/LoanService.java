@@ -5,7 +5,7 @@ public class LoanService {
     private LoanNotifier notifier = new LoanNotifier();
 
     public LoanService(FineCalculator fineCalculator) {
-    this.fineCalculator = fineCalculator;
+        this.fineCalculator = fineCalculator;
     }
 
     public void issueBook(Book book, Member member) {
